@@ -1,3 +1,4 @@
+@string{SI26J = "第27回SICEシステムインテグレーション部門講演会"}
 @string{SI25J = "第26回SICEシステムインテグレーション部門講演会"}
 @string{SI24J = "第25回SICEシステムインテグレーション部門講演会"}
 @string{SI23J = "第24回SICEシステムインテグレーション部門講演会"}
@@ -11,6 +12,7 @@
 
 @string{NLP24J = "言語処理学会第30回年次大会"}
 
+@string{RSJ26J = "第44回日本ロボット学会学術講演会"}
 @string{RSJ25J = "第43回日本ロボット学会学術講演会"}
 @string{RSJ24J = "第42回日本ロボット学会学術講演会"}
 @string{RSJ23J = "第41回日本ロボット学会学術講演会"}
@@ -42,6 +44,7 @@
 @string{RSJ08E = "26th Annual Conference on Robotics Society of Japan"}
 @string{RSJ07E = "25th Annual Conference on Robotics Society of Japan"}
 
+@string{ROBOMECH26J = "日本機械学会ロボティクス・メカトロニクス講演会'26"}
 @string{ROBOMECH25J = "日本機械学会ロボティクス・メカトロニクス講演会'25"}
 @string{ROBOMECH24J = "日本機械学会ロボティクス・メカトロニクス講演会'24"}
 @string{ROBOMECH23J = "日本機械学会ロボティクス・メカトロニクス講演会'23"}
@@ -72,6 +75,7 @@
 @string{ROBOSYM18J = "第23回ロボティクスシンポジア"}
 @string{ROBOSYM18E = "23rd Robotics Symposia"}
 
+@string{IROS2026 = "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems"}
 @string{IROS2025 = "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems"}
 @string{IROS2024 = "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems"}
 @string{IROS2023 = "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems"}
@@ -120,6 +124,7 @@
 @string{ICRA2001 = "2001 IEEE International Conference on Robotics and Automation"}
 @string{ICRA1998 = "1998 IEEE International Conference on Robotics and Automation"}
 
+@string{HUMANOIDS2026 = "2026 IEEE-RAS International Conference on Humanoid Robots"}
 @string{HUMANOIDS2025 = "2025 IEEE-RAS International Conference on Humanoid Robots"}
 @string{HUMANOIDS2024 = "2024 IEEE-RAS International Conference on Humanoid Robots"}
 @string{HUMANOIDS2023 = "2023 IEEE-RAS International Conference on Humanoid Robots"}
@@ -186,6 +191,12 @@
 
 
 % ijournal_papers
+@article{kawaharazuka2026diffusion,
+  author={K. Kawaharazuka and S. Ikemoto},
+  title={{Diffusion-Based Body Schema Learning Enabling Abnormal-State Adaptation in Musculoskeletal Robots}},
+  journal=RAL,
+  year=2026,
+}
 @article{miki2026skin,
   author={A. Miki and S. Hasegawa and Y. Ribayashi and Y. Sahara and K. Kawaharazuka and K. Okada},
   title={{Robotic Physical Comparison of Biologically Motivated and Counterfactual Sensory Arrangements using Biomimetic Skin}},
@@ -237,8 +248,8 @@
   author={K. Kawaharazuka and K. Okada and M. Inaba},
   title={{Characteristics, Management, and Utilization of Muscles in Musculoskeletal Humanoids: Empirical Study on Kengoro and Musashi}},
   journal=AISY,
-  doi={10.1002/aisy.202500741},
   year=2026,
+  doi={10.1002/aisy.202500741},
   arxiv={https://arxiv.org/abs/2602.08518},
   robots={musashi+musashiw+musashilarm+kengoro},
 }
@@ -834,6 +845,48 @@
 }
 
 % reviewed_iconference
+@inproceedings{hattori2026detachable,
+  author={T. Hattori and K. Kawaharazuka and K. Okada},
+  title={{Detachable Wire Drive: Reconfigurable Robot Architecture with Shared Actuators}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{aiwata2026brachiation,
+  author={A. Iwata and K. Kawaharazuka and K. Yoneda and T. Hattori and K. Okada},
+  title={{Robust Brachiation on a Life-Sized Dual-Arm Robot Using Waypoint-Guided Reinforcement Learning}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{zwu2026gating,
+  author={Z. Wu and K. Kawaharazuka and K. Okada},
+  title={{Neural Introspection Gating for Adaptive KV-Cache Reuse in Vision-Language-Action Models}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{oh2026vlaff,
+  author={J. Oh and K. Kawaharazuka and K. Okada},
+  title={{VLAff: Vision-Language-Affordance Model for Unified Actionable Affordances}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{yoneda2026warl,
+  author={K. Yoneda and K. Kawaharazuka and K. Okada},
+  title={{WARL: Wrench-Augmented Reinforcement Learning for Task-Agnostic Learning in Legged Robots}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{miki2026proprioception,
+  author={A. Miki and S. Hasegawa and Y. Ribayashi and K. Kawaharazuka and K. Okada},
+  title={{Design of a Biomimetic Joint-Covering Skin with Tissue-Like Structure to Enhance Proprioception in a Musculoskeletal Humanoid}},
+  booktitle=IROS2026,
+  year=2026,
+}
+@inproceedings{yuzaki2026lunadrive,
+  author={S. Yuzaki and T. Suzuki and H. Tada and M. Konishi and K. Kawaharazuka and K. Okada},
+  title={{LunaDrive: A Delay-Compensated High-Voltage GaN FET-Based Motor Driver for Dynamic Robots with Flat BLDC Motors}},
+  booktitle=IROS2026,
+  year=2026,
+}
 @inproceedings{sinoue2026wixus,
   author={S. Inoue and K. Kawaharazuka and T. Suzuki and S. Yuzaki and K. Okada},
   title={{WiXus: A Wheeled-Legged Robot with Wire-Driven Environmental Utilizing to Integrate Mobility and Manipulation}},
@@ -2016,6 +2069,111 @@
 }
 
 % non_dconference
+@inproceedings{kawaharazuka2026mevion-ja,
+  author={河原塚 健人 and 大日方 慶樹 and 石田 寛和 and 呉 知勳 and 鈴木 天馬 and 井上 信多郎 and 米田 慶太 and 岩田 歩 and 岡田 慧},
+  title={{MEVION: 力強く高速な物体操作のためのオープンソースデータ収集システム}},
+  booktitle=ROBOMECH26J,
+  pages={1A1-T02},
+  year=2026,
+}
+@inproceedings{kawaharazuka2026arrange3d-ja,
+  author={河原塚 健人 and 井上 信多郎 and 佐原 侑太 and 米田 慶太 and 鈴木 天馬 and 岡田 慧},
+  title={{腱駆動ロボットにおけるワイヤ交差を考慮した3次元ワイヤ配置最適化}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-F01},
+  year=2026,
+}
+@inproceedings{aiwata2026brachiation-ja,
+  author={岩田 歩 and 河原塚 健人 and 米田 慶太 and 服部 高拓 and 岡田 慧},
+  title={{経由点誘導による非直線的フック軌道学習を用いた等身大双腕ロボットのブラキエーション}},
+  booktitle=ROBOMECH26J,
+  pages={1A1-B07},
+  year=2026,
+}
+@inproceedings{yuzaki2026lunadrive-ja,
+  author={勇崎 颯太 and 鈴木 天馬 and 多田 皓海 and 小西 将徳 and 河原塚 健人 and 岡田 慧},
+  title={{大出力ロボットの高速駆動に向けた扁平BLDCモータ用高電圧GaN FETモータドライバLunaDriveの開発}},
+  booktitle=ROBOMECH26J,
+  pages={1A1-I02},
+  year=2026,
+}
+@inproceedings{sinoue2026wixus-ja,
+  author={井上 信多郎 and 河原塚 健人 and 鈴木 天馬 and 勇崎 颯太 and 岡田 慧},
+  title={{脚車輪を搭載した環境接続可能なワイヤ駆動ロボットWiXusによる空間移動と物体操作}},
+  booktitle=ROBOMECH26J,
+  pages={1A2-H08},
+  year=2026,
+}
+@inproceedings{temma2026leliel-ja,
+  author={鈴木 天馬 and 河原塚 健人 and 岡田 慧},
+  title={{パラレルワイヤ駆動一本脚跳躍ロボットLELIELによる高所飛び乗り動作の実現}},
+  booktitle=ROBOMECH26J,
+  pages={2A1-L04},
+  year=2026,
+}
+@inproceedings{oda2026spineko-ja,
+  author={小田 潤 and 米田 慶太 and 鈴木 天馬 and 三木 章寛 and 河原塚 健人 and 岡田 慧},
+  title={{ワイヤ劣駆動ばね多関節背骨を有するネコ型四脚ロボットの設計開発}},
+  booktitle=ROBOMECH26J,
+  pages={2A1-L07},
+  year=2026,
+}
+@inproceedings{yoneda2026efgcl-ja,
+  author={米田 慶太 and 河原塚 健人 and 岡田 慧},
+  title={{成功率に基づく適応的補助力を活用した効率的なカリキュラム強化学習と四脚ロボットへの適用}},
+  booktitle=ROBOMECH26J,
+  pages={2A1-L10},
+  year=2026,
+}
+@inproceedings{tsubaki2026surgicalmodules-ja,
+  author={椿 道智 and 真壁 佑 and 金 淳暁 and 長谷川 峻 and 河原塚 健人 and 岡田 慧},
+  title={{汎用ロボットによる手術のための交換可能な脱着式複数医療器具モジュールの開発}},
+  booktitle=ROBOMECH26J,
+  pages={2A2-A12},
+  year=2026,
+}
+@inproceedings{thattori2026detachable-ja,
+  author={服部 高拓 and 河原塚 健人 and 岡田 慧},
+  title={{アクチュエータを共有する再構成可能ワイヤ駆動ロボットアーキテクチャ}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-F03},
+  year=2026,
+}
+@inproceedings{sinoue2026wireoverview-ja,
+  author={井上 信多郎 and 河原塚 健人 and 岡田 慧},
+  title={{環境・道具・身体の接続に基づくワイヤ駆動ロボットの概観と構成指針}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-G06},
+  year=2026,
+}
+@inproceedings{kaneko2026face-ja,
+  author={金子 隼 and 吉村 駿之介 and 三木 章寛 and 河原塚 健人 and 岡田 慧},
+  title={{筋骨格と皮膚構造をもつ顔型ロボットの設計開発と表情の基本動作の再現}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-Q04},
+  year=2026,
+}
+@inproceedings{ribayashi2026complex-ja,
+  author={李林 嘉元 and 三木 章寛 and 河原塚 健人 and 岡田 慧},
+  title={{ワイヤ巻取式筋腱複合体駆動を用いた身体の周期的動作における弾性利用の評価}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-R01},
+  year=2026,
+}
+@inproceedings{miki2026biojoint-ja,
+  author={三木 章寛 and 長谷川 峻 and 李林 嘉元 and 河原塚 健人 and 岡田 慧},
+  title={{筋・関節・皮膚の感覚器を模した生体組織模倣関節の開発}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-R04},
+  year=2026,
+}
+@inproceedings{yoshimura2026shoulder-ja,
+  author={吉村 駿之介 and 河原塚 健人 and 岡田 慧},
+  title={{マルチマテリアル3Dプリントを用いた筋・靭帯・骨の一体印刷による肩複合体構造}},
+  booktitle=ROBOMECH26J,
+  pages={2P1-S04},
+  year=2026,
+}
 @inproceedings{kawaharazuka2026manip-ja,
   author={河原塚 健人 and 米田 慶太 and 服部 高拓 and 井上 信多郎 and 岡田 慧},
   title={{多目的ブラックボックス最適化に基づくマニピュレータの最適コンフィギュレーション分析}},
