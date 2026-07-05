@@ -14,6 +14,48 @@ import pandas as pd
 
 SECTION_KEYS = {"ijournal_papers", "reviewed_iconference"}
 OUTPUT_HTML = Path(__file__).resolve().parents[1] / "bib_charts.html"
+AUTHOR_COLORS = [
+    "#1f77b4",
+    "#ff7f0e",
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#7f7f7f",
+    "#bcbd22",
+    "#17becf",
+    "#393b79",
+    "#637939",
+    "#8c6d31",
+    "#843c39",
+    "#7b4173",
+    "#3182bd",
+    "#31a354",
+    "#756bb1",
+    "#636363",
+    "#e6550d",
+    "#6baed6",
+    "#74c476",
+    "#9e9ac8",
+    "#969696",
+    "#fd8d3c",
+    "#9ecae1",
+    "#a1d99b",
+    "#bcbddc",
+    "#bdbdbd",
+    "#fdae6b",
+    "#c6dbef",
+    "#c7e9c0",
+    "#dadaeb",
+    "#d9d9d9",
+    "#fdd0a2",
+    "#5254a3",
+    "#8ca252",
+    "#bd9e39",
+    "#ad494a",
+    "#a55194",
+]
 
 
 @dataclass
@@ -115,7 +157,15 @@ def build_all_author_df(entries: List[BibEntry]) -> pd.DataFrame:
     return df
 
 
-def _stacked_traces(df: pd.DataFrame, x_col: str, stack_col: str, value_col: str, x_order: List, series_order: List) -> List[Dict]:
+def _stacked_traces(
+    df: pd.DataFrame,
+    x_col: str,
+    stack_col: str,
+    value_col: str,
+    x_order: List,
+    series_order: List,
+    colors: Dict | None = None,
+) -> List[Dict]:
     traces = []
     for series in series_order:
         subset = df[df[stack_col] == series]
@@ -123,7 +173,10 @@ def _stacked_traces(df: pd.DataFrame, x_col: str, stack_col: str, value_col: str
         for x_value in x_order:
             match = subset[subset[x_col] == x_value]
             counts.append(int(match[value_col].sum()) if not match.empty else 0)
-        traces.append({"type": "bar", "name": series, "x": x_order, "y": counts})
+        trace = {"type": "bar", "name": series, "x": x_order, "y": counts}
+        if colors and series in colors:
+            trace["marker"] = {"color": colors[series]}
+        traces.append(trace)
     return traces
 
 
@@ -144,6 +197,10 @@ def build_html(bib_path: Path) -> str:
     years = sorted(df_first["year"].unique().tolist())
 
     first_authors = sorted(df_first["author"].unique().tolist())
+    first_author_colors = {
+        author: AUTHOR_COLORS[index % len(AUTHOR_COLORS)]
+        for index, author in enumerate(first_authors)
+    }
     traces_year_by_first = _stacked_traces(
         df_first,
         x_col="year",
@@ -151,6 +208,7 @@ def build_html(bib_path: Path) -> str:
         value_col="count",
         x_order=years,
         series_order=first_authors,
+        colors=first_author_colors,
     )
 
     top_first_authors = _top_n_authors(df_first, "author", "count", n=30)
