@@ -5,6 +5,11 @@ import re
 import time
 import argparse
 
+if __package__:
+    from .build_simple_bib import write_simple_bib
+else:
+    from build_simple_bib import write_simple_bib
+
 
 class MakeHTML:
     def __init__(self, bibtex_filename):
@@ -1016,6 +1021,7 @@ def main():
     makeHTML.integrate_csv(args.csvout)
     makeHTML.integrate_jsps_journal_csv(args.jsps_journal_csvout)
     makeHTML.integrate_jsps_conf_csv(args.jsps_conf_csvout)
+    print(f"Wrote {write_simple_bib(args.file)}")
 
 
 if __name__ == '__main__':

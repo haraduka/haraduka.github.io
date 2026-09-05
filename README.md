@@ -40,3 +40,22 @@ $ streamlit run ./scripts/app.py
 
 Review / Survey はこの概括表では総説として扱います。提出先に独自の分類規定が
 ある場合は、その規定に合わせて分類フラグを調整してください。
+
+## 独自メタデータを除いた BibTeX
+
+`python scripts/build_simple_bib.py` で `main_simple.bib` を生成します。
+プロフィール生成 (`make_html_from_bib.py`) の実行時にも、
+入力Bibと同じ場所に `<入力名>_simple.bib` を自動生成します。
+元のBibは変更しません。
+
+除去対象は `award`, `award_personal`, `robots`, `arxiv`, `video`, `website`,
+`code`, `slide`, `publication_type`, `contribution`, `lecture_type`, `international`。
+書誌情報（`doi`, `isbn`, `note`, `date`, `language` など）、`@string`、コメントは保持します。
+独自フィールドを追加した場合は `scripts/build_simple_bib.py` の `CUSTOM_FIELDS` に追加してください。
+このエクスポートはリポジトリの書式（1フィールドずつ別行）を対象とし、複数行の値にも対応します。
+
+別の入力・出力を指定する場合:
+
+```bash
+python scripts/build_simple_bib.py -f main.bib -o /tmp/publications.bib
+```
