@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 import json
 import re
+from html import escape
 from typing import Dict, List
 
 import pandas as pd
@@ -14,6 +16,9 @@ import pandas as pd
 
 SECTION_KEYS = {"ijournal_papers", "reviewed_iconference"}
 OUTPUT_HTML = Path(__file__).resolve().parents[1] / "bib_charts.html"
+ALL_SECTIONS = SECTION_KEYS | {"djournal_papers", "workshop_abstract", "arxiv_papers",
+                               "reviewed_dconference", "non_dconference", "invited", "books"}
+TARGET_NAMES = {"K. Kawaharazuka", "Kento Kawaharazuka", "河原塚 健人"}
 AUTHOR_COLORS = [
     "#1f77b4",
     "#ff7f0e",
@@ -63,6 +68,9 @@ class BibEntry:
     authors: List[str]
     year: int
     venue: str
+    section: str = ""
+    key: str = ""
+    fields: Dict[str, str] = field(default_factory=dict)
 
 
 def _clean_bib_value(text: str) -> str:
@@ -97,12 +105,13 @@ def _parse_entry(lines: List[str]) -> BibEntry | None:
     venue = _normalize_venue_label(venue_value) if venue_value else "Unknown"
     if not authors or not year_match:
         return None
-    return BibEntry(authors=authors, year=int(year_match.group(0)), venue=venue)
+    return BibEntry(authors=authors, year=int(year_match.group(0)), venue=venue, fields=fields)
 
 
-def load_entries(bib_path: Path) -> List[BibEntry]:
+def load_entries(bib_path: Path, sections=SECTION_KEYS) -> List[BibEntry]:
     entries: List[BibEntry] = []
-    in_section = False
+    section = ""
+    entry_key = ""
     current_lines: List[str] = []
     in_entry = False
 
@@ -112,18 +121,23 @@ def load_entries(bib_path: Path) -> List[BibEntry]:
             if not line:
                 continue
             if line.startswith("%"):
-                in_section = any(key in line for key in SECTION_KEYS)
+                marker = line.lstrip("%").strip()
+                if marker in ALL_SECTIONS:
+                    section = marker
                 continue
-            if not in_section:
+            if section not in sections:
                 continue
 
             if line.startswith("@"):
+                entry_key = line.split("{", 1)[1].split(",", 1)[0]
                 in_entry = True
                 current_lines = []
                 continue
             if in_entry and line == "}":
                 entry = _parse_entry(current_lines)
                 if entry:
+                    entry.section = section
+                    entry.key = entry_key
                     entries.append(entry)
                 in_entry = False
                 current_lines = []
@@ -184,6 +198,95 @@ def _top_n_authors(df: pd.DataFrame, author_col: str, count_col: str, n: int = 3
     totals = df.groupby(author_col, as_index=False)[count_col].sum()
     totals = totals.sort_values(count_col, ascending=False).head(n)
     return totals[author_col].tolist()
+
+
+def _summary_table(title: str, rows: List, authorship: bool = True) -> str:
+    headers = ["区分", "単著", "主著者である共著", "その他の共著", "合計"] if authorship else ["区分", "合計"]
+    if authorship:
+        rows = [(label, list(counts) + [[sum(cell[0] for cell in counts),
+                                       sum(cell[1] for cell in counts)]])
+                for label, counts in rows]
+    unit = "篇" if authorship else "件"
+    heading = "".join(f'<th scope="col">{label}</th>' for label in headers)
+    body = "".join(
+        '<tr><th scope="row">' + escape(label) + "</th>"
+        + "".join(f"<td>{total}{unit} ({recent})</td>" for total, recent in counts) + "</tr>"
+        for label, counts in rows
+    )
+    return (
+        '<div class="table-scroll"><table class="summary-table">'
+        f"<caption>{escape(title)}</caption><thead><tr>{heading}</tr></thead>"
+        f"<tbody>{body}</tbody></table></div>"
+    )
+
+
+def _is_target(author: str) -> bool:
+    return re.sub(r"\s+", "", author) in {re.sub(r"\s+", "", name) for name in TARGET_NAMES}
+
+
+def summarize(entries: List[BibEntry], current_year: int) -> Dict:
+    counts = {group: {label: [[0, 0] for _ in range(width)] for label in labels}
+              for group, labels, width in [
+                  ("papers", ["和文雑誌", "英文雑誌", "国際会議"], 3),
+                  ("lectures", ["基調講演", "招待講演"], 1),
+                  ("reviews", ["和文", "英文"], 3),
+                  ("books", ["和文", "英文"], 3)]}
+    for entry in entries:
+        positions = [i for i, author in enumerate(entry.authors) if _is_target(author)]
+        if not positions or entry.year > current_year:
+            continue
+        fields = entry.fields
+        role = fields.get("contribution", "").lower()
+        if role == "supervisor":
+            continue
+        lead = positions[0] == 0 or role == "lead"
+        if "first two authors contributed equally" in fields.get("note", "").lower():
+            lead = lead or positions[0] < 2
+        column = 0 if len(entry.authors) == 1 else (1 if lead else 2)
+        # Paper language follows its bibliography section; only books need a field.
+        japanese = entry.section in {"djournal_papers", "reviewed_dconference", "non_dconference"}
+        if entry.section == "books":
+            japanese = fields.get("language", "").lower() in {"ja", "japanese"}
+        label = "和文" if japanese else "英文"
+        kind = fields.get("publication_type", "").lower()
+        if entry.section == "books":
+            group = "books"
+            if role == "chapter":
+                column = 2
+        elif entry.section == "invited":
+            # lecture_type is reserved for English international conference talks.
+            talk = fields.get("lecture_type", "").lower()
+            if talk not in {"keynote", "plenary", "invited"}:
+                continue
+            group, label, column = "lectures", ("招待講演" if talk == "invited" else "基調講演"), 0
+        elif kind in {"survey", "commentary", "report"}:
+            group = "reviews"
+        elif entry.section in SECTION_KEYS | {"djournal_papers"}:
+            group = "papers"
+            label = {"ijournal_papers": "英文雑誌", "djournal_papers": "和文雑誌",
+                     "reviewed_iconference": "国際会議"}[entry.section]
+        else:
+            continue
+        cell = counts[group][label][column]
+        cell[0] += 1
+        cell[1] += int(current_year - 4 <= entry.year <= current_year)
+    return counts
+
+
+def build_summary_html(entries: List[BibEntry], current_year: int) -> str:
+    counts = summarize(entries, current_year)
+    return '\n'.join([
+        '<section class="summary" lang="ja" aria-labelledby="summary-title">',
+        '<h2 id="summary-title">概括表</h2>',
+        f'<p class="note">河原塚健人の業績。括弧内は当年を含む直近5年（{current_year - 4}–{current_year}年）。年単位で集計。</p>',
+        _summary_table("（1）原著論文（査読付き学術雑誌・国際会議）", list(counts["papers"].items())),
+        _summary_table("（2）国際会議講演（本人登壇・共著を含む）", list(counts["lectures"].items()), authorship=False),
+        '<p class="note">※ 基調講演：Plenary / Keynote Lecture。招待講演：Invited Lecture。国際会議の併設ワークショップを含む。</p>',
+        _summary_table("（3）解説論文、総合報告等（Review / Survey を含む）", list(counts["reviews"].items())),
+        _summary_table("（4）著書、編著", list(counts["books"].items())),
+        '<p class="note">※ 主著者は筆頭著者・共同筆頭著者（明記されたもの）。監修は除外、分担執筆は「その他の共著」。</p>',
+        '</section>',
+    ])
 
 
 def build_html(bib_path: Path) -> str:
@@ -265,6 +368,16 @@ def build_html(bib_path: Path) -> str:
     h2 {{ font-size: 18px; margin-top: 32px; }}
     .chart {{ width: 100%; height: 480px; }}
     .note {{ color: #666; font-size: 13px; margin-top: 4px; }}
+    .summary {{ max-width: 620px; }}
+    .summary .note {{ font-size: 12px; line-height: 1.5; }}
+    .table-scroll {{ overflow-x: auto; margin-top: 12px; }}
+    .summary-table {{ border-collapse: collapse; width: 100%; max-width: 620px; font-size: 13px; }}
+    .summary-table caption {{ text-align: left; font-weight: bold; margin-bottom: 5px; line-height: 1.4; }}
+    .summary-table th, .summary-table td {{ border: 1px solid #888; padding: 5px 8px; }}
+    .summary-table td:last-child {{ font-weight: bold; background: #f3f4f6; }}
+    .summary-table thead th {{ background: #f3f4f6; }}
+    .summary-table tbody th {{ text-align: left; white-space: nowrap; }}
+    .summary-table td {{ text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }}
   </style>
 </head>
 <body>
@@ -282,6 +395,8 @@ def build_html(bib_path: Path) -> str:
 
   <h2>K. Kawaharazuka: Counts by Year (colored by venue)</h2>
   <div id=\"chart-kk\" class=\"chart\"></div>
+
+  {build_summary_html(load_entries(bib_path, ALL_SECTIONS), date.today().year)}
 
   <script>
     const data = {json.dumps(context, ensure_ascii=False)};

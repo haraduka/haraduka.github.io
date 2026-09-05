@@ -23,7 +23,8 @@ class MakeHTML:
                        "djournal_papers": [],
                        "reviewed_dconference": [],
                        "non_dconference": [],
-                       "invited": []}
+                       "invited": [],
+                       "books": []}
 
         self.project_template = """
           <div class='col-md-4 mb-4'>
@@ -72,12 +73,10 @@ class MakeHTML:
                 conference_name = line.split('"')[1]
                 self.conference_name[name] = conference_name
                 continue
-            is_continue = False
-            for k in self.papers.keys():
-                if k in line:
-                    is_continue = True
-                    self.state = k
-            if is_continue:
+            if line.lstrip().startswith("%"):
+                marker = line.lstrip().lstrip("%").strip()
+                if marker in self.papers:
+                    self.state = marker
                 continue
 
             if line == "}\n":
@@ -767,7 +766,7 @@ class MakeHTML:
 
         # Invited Talks, etc.
         papers = self.papers["invited"]
-        self.html_pub += ('<h3> Invited Talks, Books, etc.</h3>')
+        self.html_pub += ('<h3> Invited Talks, etc.</h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
             author = paper["author"].split(", ")
@@ -830,6 +829,19 @@ class MakeHTML:
                     invited="1",
                     international="0")
         self.html_pub += ('</ol>\n')
+
+        self.html_pub += '<h3>Books</h3>\n<ol>\n'
+        for paper in self.papers["books"]:
+            authors = paper["author"].split(", ")
+            authors = ["<b><u>" + author + "</u></b>"
+                       if self.ja_name in author or self.en_name in author else author
+                       for author in authors]
+            line = ", ".join(authors) + '<br>' + paper["title"]
+            line += ', <i>' + paper["booktitle"] + '</i>, ' + paper.get("date", paper["year"])
+            if "website" in paper:
+                line += "<br><a href='" + paper["website"] + "' target='_blank' rel='noopener noreferrer'>[Website]</a>"
+            self.html_pub += '<li>' + line + '</li>\n'
+        self.html_pub += '</ol>\n'
 
         self.html_award_list.sort(reverse=True)
         for html_award_tmp in self.html_award_list:
