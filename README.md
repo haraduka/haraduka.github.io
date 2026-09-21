@@ -12,7 +12,9 @@ $ ./scripts/make_html_from_bib.py -f main.bib -b base.html -o index.html
 業績グラフ、CVでは、共通処理 `scripts/author_names.py` により
 `K. Kawaharazuka, K. Okada` と表示します。日本語名・団体著者名は省略しません。
 `main_simple.bib` とCSVにはフルネームを保持します。
-今回の著者名の確認元は [確認記録](scripts/author_name_sources.md) にまとめています。
+
+生成処理の構成や、セクション・リンク・CSV項目の追加方法は
+[生成スクリプトの開発ガイド](scripts/README.md)を参照してください。
 
 ## How to Use Streamlit App
 ```

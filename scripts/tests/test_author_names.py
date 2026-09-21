@@ -1,5 +1,3 @@
-from contextlib import redirect_stdout
-from io import StringIO
 from pathlib import Path
 import re
 import unittest
@@ -8,7 +6,9 @@ from scripts.author_names import abbreviate_author
 from scripts.build_static_charts import (
     BibEntry, build_first_author_df, build_all_author_df,
 )
-from scripts.make_html_from_bib import MakeHTML
+from scripts.bib_parser import read_bibliography
+from scripts.publication_renderer import SECTIONS, render_publications
+from scripts.publication_exports import render_csv_exports
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,21 +35,17 @@ class AuthorNameTests(unittest.TestCase):
             self.assertNotIn("and and", authors)
 
     def test_rendering_preserves_full_metadata_and_csv(self):
-        renderer = MakeHTML(ROOT / "main.bib")
-        try:
-            renderer.parse_bib()
-        finally:
-            renderer.bib.close()
-        with redirect_stdout(StringIO()):
-            renderer.make_pub()
-        for output in [renderer.html_pub, renderer.html_award, renderer.projects_pub,
-                       *renderer.robots_pub.values()]:
+        papers = read_bibliography(ROOT / "main.bib", (section.key for section in SECTIONS))
+        rendered = render_publications(papers)
+        exports = render_csv_exports(papers)
+        for output in [rendered.publications, rendered.awards, rendered.projects,
+                       *rendered.robots.values()]:
             self.assertNotIn("Kento Kawaharazuka", output)
-        self.assertIn("<b><u>K. Kawaharazuka</u></b>", renderer.html_pub)
-        self.assertIn("Open X-Embodiment Collaboration", renderer.html_pub)
-        self.assertIn("河原塚 健人", renderer.html_pub)
-        self.assertIn("Kento Kawaharazuka", renderer.csv_jst_text)
-        self.assertIn("Kento Kawaharazuka", renderer.papers["ijournal_papers"][0]["author"])
+        self.assertIn("<b><u>K. Kawaharazuka</u></b>", rendered.publications)
+        self.assertIn("Open X-Embodiment Collaboration", rendered.publications)
+        self.assertIn("河原塚 健人", rendered.publications)
+        self.assertIn("Kento Kawaharazuka", exports["jst"])
+        self.assertIn("Kento Kawaharazuka", papers["ijournal_papers"][0]["author"])
 
     def test_chart_counts_survive_full_names(self):
         entries = [BibEntry(authors=["Kento Kawaharazuka", "Kei Okada"],

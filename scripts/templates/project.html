@@ -1,0 +1,19 @@
+
+          <div class='col-md-4 mb-4'>
+            <a href='{website_url}' target='_blank' rel='noopener noreferrer' class='text-decoration-none'>
+              <div class='card pt-3 pb-3 ps-3 pe-3 ' id='{card_name}'>
+                <img class='card-img-top' alt='{card_title}' loading='lazy' decoding='async'>
+                <div class='card-body'>
+                  <h5 class='card-title'>{card_title}</h5>
+                  <p class='card-text'>{card_text}</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <script>
+            $(document).ready(function() {{
+              setCardImage('#{card_name}', '{website_url}');
+            }});
+          </script>
+        
