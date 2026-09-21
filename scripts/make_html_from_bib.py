@@ -7,8 +7,10 @@ import argparse
 
 if __package__:
     from .build_simple_bib import write_simple_bib
+    from .author_names import abbreviate_author
 else:
     from build_simple_bib import write_simple_bib
+    from author_names import abbreviate_author
 
 
 class MakeHTML:
@@ -198,8 +200,8 @@ class MakeHTML:
         self.html_pub += ('\n<ol>\n')
         self.tex_journal += '\\begin{enumerate}\n'
         for paper in papers:
-            author = paper["author"].split(", ")
-            author2 = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
+            author2 = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if self.en_name in a:
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -311,8 +313,8 @@ class MakeHTML:
         self.html_pub += ('\n<ol>\n')
         self.tex_proceedings += '\\begin{enumerate}\n'
         for paper in papers:
-            author = paper["author"].split(", ")
-            author2 = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
+            author2 = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if self.en_name in a:
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -413,7 +415,7 @@ class MakeHTML:
         self.html_pub += ('<h3> International Workshop, Extended Abstract, etc. </h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if self.en_name in a:
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -496,7 +498,7 @@ class MakeHTML:
         self.html_pub += ('<h3> arXiv </h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if self.en_name in a:
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -544,7 +546,7 @@ class MakeHTML:
         self.html_pub += ('<h3> Domestic Journal Papers </h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if (self.ja_name in a) or (self.en_name in a):
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -626,7 +628,7 @@ class MakeHTML:
         self.html_pub += ('<h3> Domestic Conference Proceedings (Peer Reviewed) </h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if (self.ja_name in a) or (self.en_name in a):
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -700,7 +702,7 @@ class MakeHTML:
         self.html_pub += ('<h3> Domestic Conference Proceedings (No Reviewed) </h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if (self.ja_name in a) or (self.en_name in a):
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -774,7 +776,7 @@ class MakeHTML:
         self.html_pub += ('<h3> Invited Talks, etc.</h3>')
         self.html_pub += ('\n<ol>\n')
         for paper in papers:
-            author = paper["author"].split(", ")
+            author = [abbreviate_author(a) for a in paper["author"].split(", ")]
             for i, a in enumerate(author):
                 if (self.ja_name in a) or (self.en_name in a):
                     author[i] = "<b><u>"+a+"</u></b>"
@@ -837,7 +839,7 @@ class MakeHTML:
 
         self.html_pub += '<h3>Books</h3>\n<ol>\n'
         for paper in self.papers["books"]:
-            authors = paper["author"].split(", ")
+            authors = [abbreviate_author(a) for a in paper["author"].split(", ")]
             authors = ["<b><u>" + author + "</u></b>"
                        if self.ja_name in author or self.en_name in author else author
                        for author in authors]

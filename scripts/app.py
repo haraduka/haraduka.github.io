@@ -8,6 +8,11 @@ from pathlib import Path
 import re
 from typing import Dict, List
 
+if __package__:
+    from .author_names import abbreviate_author
+else:
+    from author_names import abbreviate_author
+
 import pandas as pd
 import altair as alt
 import streamlit as st
@@ -94,7 +99,7 @@ def load_ijournal_entries(bib_path: Path) -> List[BibEntry]:
 def build_count_dataframe(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
-        first_author = entry.authors[0]
+        first_author = abbreviate_author(entry.authors[0])
         rows.append({"year": entry.year, "author": first_author, "venue": entry.venue, "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "venue", "count"])
@@ -107,7 +112,7 @@ def build_all_author_dataframe(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
         for author in entry.authors:
-            rows.append({"year": entry.year, "author": author, "count": 1})
+            rows.append({"year": entry.year, "author": abbreviate_author(author), "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "count"])
     df = pd.DataFrame(rows)

@@ -11,6 +11,11 @@ import re
 from html import escape
 from typing import Dict, List
 
+if __package__:
+    from .author_names import abbreviate_author
+else:
+    from author_names import abbreviate_author
+
 import pandas as pd
 
 
@@ -151,7 +156,7 @@ def load_entries(bib_path: Path, sections=SECTION_KEYS) -> List[BibEntry]:
 def build_first_author_df(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
-        rows.append({"year": entry.year, "author": entry.authors[0], "venue": entry.venue, "count": 1})
+        rows.append({"year": entry.year, "author": abbreviate_author(entry.authors[0]), "venue": entry.venue, "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "venue", "count"])
     df = pd.DataFrame(rows)
@@ -163,7 +168,7 @@ def build_all_author_df(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
         for author in entry.authors:
-            rows.append({"year": entry.year, "author": author, "count": 1})
+            rows.append({"year": entry.year, "author": abbreviate_author(author), "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "count"])
     df = pd.DataFrame(rows)

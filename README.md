@@ -7,6 +7,13 @@ https://haraduka.github.io/
 $ ./scripts/make_html_from_bib.py -f main.bib -b base.html -o index.html
 ```
 
+`main.bib` の英語著者名は `Kento Kawaharazuka and Kei Okada` のように
+フルネームで記載します。HTML（論文・受賞・プロジェクト・ロボット一覧）と
+業績グラフ、CVでは、共通処理 `scripts/author_names.py` により
+`K. Kawaharazuka, K. Okada` と表示します。日本語名・団体著者名は省略しません。
+`main_simple.bib` とCSVにはフルネームを保持します。
+今回の著者名の確認元は [確認記録](scripts/author_name_sources.md) にまとめています。
+
 ## How to Use Streamlit App
 ```
 $ streamlit run ./scripts/app.py
