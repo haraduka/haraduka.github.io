@@ -1,13 +1,19 @@
 """Read this site's BibTeX: section comments and one field per line.
 
-Values retain the historical display normalization (brace removal and page
-range normalization). Repeated award fields are lists; other fields are strings.
+Values preserve embedded TeX commands/groups for CV output. Only enclosing
+value braces and page ranges are normalized. Repeated award fields are lists;
+other fields are strings.
 Unknown fields are retained, so adding display metadata needs no parser change.
 This is deliberately not a general-purpose BibTeX/LaTeX parser.
 """
 
 from pathlib import Path
 import re
+
+if __package__:
+    from .tex_text import unwrap_bib_value, tex_to_html
+else:
+    from tex_text import unwrap_bib_value, tex_to_html
 
 
 STRING = re.compile(r'@string\{\s*(\w+)\s*=\s*"(.*)"\s*\}', re.I)
@@ -47,7 +53,7 @@ def read_bibliography(path, section_keys):
         if paper is None or match is None:
             raise ValueError(f"{path}:{line_number}: expected one BibTeX field per line")
         name, value = match.groups()
-        value = value.replace("{", "").replace("}", "")
+        value = unwrap_bib_value(value)
         if name in {"award", "award_personal"}:
             paper.setdefault(name, []).append(value)
         elif name == "author":
@@ -58,7 +64,7 @@ def read_bibliography(path, section_keys):
             paper[name] = value.split("+")
         elif name in {"journal", "booktitle"}:
             paper["venue"] = venues.get(value, value)
-            paper["venue_html"] = paper["venue"]
+            paper["venue_html"] = tex_to_html(paper["venue"])
             paper["venue_tex"] = paper["venue"]
             if value in venues:
                 paper["venue_html"] += f" (<b>{value}</b>)"

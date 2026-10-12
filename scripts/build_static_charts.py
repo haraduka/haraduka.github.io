@@ -13,8 +13,10 @@ from typing import Dict, List
 
 if __package__:
     from .author_names import abbreviate_author
+    from .tex_text import tex_to_text, unwrap_bib_value
 else:
     from author_names import abbreviate_author
+    from tex_text import tex_to_text, unwrap_bib_value
 
 import pandas as pd
 
@@ -80,7 +82,7 @@ class BibEntry:
 
 def _clean_bib_value(text: str) -> str:
     cleaned = text.strip().rstrip(",")
-    cleaned = cleaned.strip("{}").strip()
+    cleaned = unwrap_bib_value(cleaned).strip()
     return cleaned
 
 
@@ -107,7 +109,7 @@ def _parse_entry(lines: List[str]) -> BibEntry | None:
     authors = [a.strip() for a in authors_raw.split(",") if a.strip()]
     year_match = re.search(r"\d{4}", fields["year"])
     venue_value = fields.get("journal") or fields.get("booktitle")
-    venue = _normalize_venue_label(venue_value) if venue_value else "Unknown"
+    venue = _normalize_venue_label(tex_to_text(venue_value)) if venue_value else "Unknown"
     if not authors or not year_match:
         return None
     return BibEntry(authors=authors, year=int(year_match.group(0)), venue=venue, fields=fields)
@@ -156,7 +158,7 @@ def load_entries(bib_path: Path, sections=SECTION_KEYS) -> List[BibEntry]:
 def build_first_author_df(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
-        rows.append({"year": entry.year, "author": abbreviate_author(entry.authors[0]), "venue": entry.venue, "count": 1})
+        rows.append({"year": entry.year, "author": abbreviate_author(tex_to_text(entry.authors[0])), "venue": entry.venue, "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "venue", "count"])
     df = pd.DataFrame(rows)
@@ -168,7 +170,7 @@ def build_all_author_df(entries: List[BibEntry]) -> pd.DataFrame:
     rows = []
     for entry in entries:
         for author in entry.authors:
-            rows.append({"year": entry.year, "author": abbreviate_author(author), "count": 1})
+            rows.append({"year": entry.year, "author": abbreviate_author(tex_to_text(author)), "count": 1})
     if not rows:
         return pd.DataFrame(columns=["year", "author", "count"])
     df = pd.DataFrame(rows)

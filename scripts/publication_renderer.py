@@ -2,13 +2,16 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 if __package__:
     from .author_names import abbreviate_author
+    from .tex_text import tex_to_text, tex_to_html
 else:
     from author_names import abbreviate_author
+    from tex_text import tex_to_text, tex_to_html
 
 
 @dataclass(frozen=True)
@@ -65,7 +68,10 @@ def is_profile_author(name, section):
 
 
 def render_authors(paper, section, *, tex=False):
-    names = [abbreviate_author(name) for name in paper["author"].split(", ")]
+    names = [abbreviate_author(name if tex else tex_to_text(name))
+             for name in paper["author"].split(", ")]
+    if not tex:
+        names = [escape(name) for name in names]
     highlighted = False
     for index, name in enumerate(names):
         if is_profile_author(name, section) and (not highlighted or section.style == "book"):
@@ -75,18 +81,19 @@ def render_authors(paper, section, *, tex=False):
     return ", ".join(names)
 
 
-def render_details(paper, section):
+def render_details(paper, section, *, tex=False):
     """Volume/issue/pages/year shared by HTML and CV entries."""
     fields = []
     if section.style == "journal":
         fields.extend((("volume", ", vol. "), ("number", ", no. ")))
     page_prefix = ", " if section.style == "domestic_conference" else ", pp. "
     fields.extend((("pages", page_prefix), ("year", ", ")))
-    return "".join(prefix + paper[key] for key, prefix in fields if key in paper)
+    return "".join(prefix + (paper[key] if tex else tex_to_html(paper[key]))
+                   for key, prefix in fields if key in paper)
 
 
 def render_note(paper):
-    return f", (<b>{paper['note']}</b>)" if "note" in paper else ""
+    return f", (<b>{tex_to_html(paper['note'])}</b>)" if "note" in paper else ""
 
 
 def paper_awards(paper):
@@ -109,28 +116,28 @@ def render_links(paper, section):
 
 def render_paper(paper, section):
     """Render one citation; exceptional layouts stay explicit and small."""
-    text = render_authors(paper, section) + "<br>" + paper["title"]
+    text = render_authors(paper, section) + "<br>" + tex_to_html(paper["title"])
     if section.style == "book":
-        text += f", <i>{paper['venue_html']}</i>, " + paper.get("date", paper.get("year", ""))
+        text += f", <i>{paper['venue_html']}</i>, " + tex_to_html(paper.get("date", paper.get("year", "")))
         if "website" in paper:
             text += f"<br><a href='{paper['website']}' target='_blank' rel='noopener noreferrer'>[Website]</a>"
         return text
     if section.style == "preprint":
         for key in ("howpublished", "year"):
             if key in paper:
-                text += ", " + paper[key]
+                text += ", " + tex_to_html(paper[key])
         return text + render_note(paper) + render_links(paper, section)
     if section.style == "talk" and "note" in paper:
-        text += ", " + paper["note"]
+        text += ", " + tex_to_html(paper["note"])
     prefix = ", " if section.style == "journal" else ", in "
     text += prefix + f"<i>{paper['venue_html']}</i>"
     if section.style != "talk":
         text += render_details(paper, section)
     for award in paper_awards(paper):
-        text += f", <b><font color='red'>{award}</font></b>"
+        text += f", <b><font color='red'>{tex_to_html(award)}</font></b>"
     if section.style == "talk":
         if "date" in paper:
-            text += ", " + paper["date"]
+            text += ", " + tex_to_html(paper["date"])
     else:
         text += render_note(paper)
     return text + render_links(paper, section)
@@ -138,7 +145,7 @@ def render_paper(paper, section):
 
 def render_tex(paper, section):
     text = render_authors(paper, section, tex=True) + ": ``" + paper["title"] + "''"
-    text += r", \textit{" + paper["venue_tex"] + "}" + render_details(paper, section)
+    text += r", \textit{" + paper["venue_tex"] + "}" + render_details(paper, section, tex=True)
     for award in paper_awards(paper):
         text += r", \textbf{\textcolor{red}{" + award + "}}"
     if "note" in paper:
@@ -157,11 +164,11 @@ def render_award_entries(paper, section):
     recipients.extend((authors, award) for award in paper.get("award", []))
     entries = []
     for recipient, award in recipients:
-        text = f"<li>{recipient}<br>{award}, <i>{paper['venue_html']}</i>"
+        text = f"<li>{recipient}<br>{tex_to_html(award)}, <i>{paper['venue_html']}</i>"
         if section.key == "workshop_abstract":
             text += render_note(paper)
         if "date" in paper:
-            text += ", " + paper["date"]
+            text += ", " + tex_to_html(paper["date"])
         # Undated awards use their publication year for sorting.
         date = paper.get("date", paper["year"])
         order = datetime.strptime(date, "%Y.%m.%d" if "." in date else "%Y")
@@ -197,12 +204,12 @@ def render_publications(papers):
                 if "website" in paper:
                     venue = "arXiv" if section.style == "preprint" else paper["venue_html"]
                     output.projects += project_template.format(
-                        card_name=paper["key"], card_title=paper["title"],
+                        card_name=paper["key"], card_title=tex_to_html(paper["title"]),
                         card_text=render_authors(paper, section) + "<br>" + venue,
                         website_url=paper["website"])
                 if "video" in paper:
                     output.videos += video_template.format(
-                        video_title=paper["title"], video_id=youtube_id(paper["video"]))
+                        video_title=tex_to_html(paper["title"]), video_id=youtube_id(paper["video"]))
                 for robot in paper.get("robots", []):
                     output.robots[robot] += entry
         output.publications += "</ol>\n"

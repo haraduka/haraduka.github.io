@@ -25,6 +25,7 @@ CSVと簡易BibTeXにはフルネームを保持します。
 | セクションの順序・見出し・追加 | `publication_renderer.py` の `SECTIONS` |
 | DOI・動画などのリンク追加／ラベル変更 | 同ファイルの `LINKS` |
 | 著者・巻号・ページ・受賞・注記の表示 | 同ファイルの `render_authors()`、`render_details()`、`render_paper()` など |
+| BibTeXのアクセント文字・特殊記号のWeb表示 | `tex_text.py` の `ACCENTS`、`SYMBOLS`、`tex_to_html()` |
 | プロジェクト・動画カードの見た目 | `templates/project.html`、`templates/video.html` |
 | ページ全体のレイアウト | ルートの `base.html`、`projects_base.html` など |
 | CSVの列や分類 | `publication_exports.py` の `CSV_COLUMNS`、`EXPORT_RULES`、各 `*_row()` |
@@ -56,6 +57,14 @@ CSVにも含める場合は `EXPORT_RULES` に同じセクションキーを追�
 エントリーを扱います。複数行の値やBibTeXの式評価には対応していません。
 新しい単一値のフィールドは自動で保持されるため、パーサーの条件分岐を増やす必要はありません。
 `award` と `award_personal` は同じエントリー内に複数回記載できます。
+
+TeXの特殊記号は、Web表示時に `tex_text.py` でUnicodeへ変換してからHTMLとして
+エスケープします。例えば `\&` は `&`、`Sch{\"u}rmann` は `Schürmann`、
+`Fran\c{c}ois` は `François` と表示します。著者名・タイトル・誌名・注記・受賞名・
+カード・業績グラフに適用します。`\textit{...}` などの文字装飾命令は中身の文字を表示します。
+単独の `~` は空白に変換せず、そのまま表示します（`\~{n}` → `ñ` のアクセント変換は行います）。
+URLにはこの変換を適用しません。元のBibTeXとCV向け出力にはTeX表記を保持します。
+一般的な文字表記の変換が対象で、任意のTeXマクロや数式の組版は行いません。
 
 文献内の受賞表示には全受賞を載せます。独立した受賞一覧の個人賞は、本人が筆頭著者の
 文献のみ対象です。ワークショップの受賞一覧には注記も載せ、日付順に並べます。
