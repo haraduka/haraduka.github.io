@@ -68,3 +68,36 @@ Review / Survey はこの概括表では総説として扱います。提出先�
 ```bash
 python scripts/build_simple_bib.py -f main.bib -o /tmp/publications.bib
 ```
+
+## News・Mediaの更新と研究室サイトへの同期
+
+`base.html` に直接追記せず、`news.json` と `media.json` を編集して、通常の生成コマンドを実行します。
+JSONの掲載順をそのまま使います。同日の項目も複数登録できます。
+
+```json
+{
+  "date": "2026.10.12",
+  "content": [
+    "Our new ",
+    {"text": "project", "url": "https://example.com/"},
+    " is out!"
+  ]
+}
+```
+
+Newsは `news.json` の配列に上の形式で追加します。リンクが不要なら `content` は
+`["お知らせの本文"]` だけです。文字は通常の文字で記入し、HTMLタグやTeXエスケープは不要です。
+Mediaは `media.json` に `date`、`title`、`outlet`（媒体名）、`url` を記入します。
+日付は `YYYY.MM.DD` 形式です。
+
+```bash
+python scripts/make_html_from_bib.py
+cp main.bib news.json media.json ../evarlab.github.io/
+cd ../evarlab.github.io
+npm test
+npm run build
+```
+
+同じJSONをevarlab側のトップページのNewsと、`/papers/#media` のMedia欄に使います。
+両サイトともNewsの先頭20件を表示し、残りは展開できます。
+共有データの正本はこのリポジトリとし、更新時に3ファイルをまとめてコピーしてください。

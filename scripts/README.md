@@ -87,3 +87,16 @@ python -m unittest discover -s scripts/tests
 比較します。受賞条件、セクションごとの表示差、CSVの列数・引用符・分類も検証します。
 文献や表示を意図的に変更した場合は、まず上記の生成コマンドで出力を更新し、差分を確認してから
 テストを実行してください。
+
+## 共通のNews・Mediaデータ
+
+`site_updates.py` がルートの `news.json` と `media.json` を読み込み、日付とリンクを検証して
+HTMLを作ります。`base.html` の `news_replace_by_python` と `media_replace_by_python` に
+挿入します。既存の `main.bib` と同様、データとページのレイアウトを別々に編集できます。
+JSONの形式とevarlabへのコピー手順はルートのREADMEを参照してください。
+
+別のデータファイルを使う場合:
+
+```bash
+python scripts/make_html_from_bib.py --news /path/to/news.json --media /path/to/media.json
+```
