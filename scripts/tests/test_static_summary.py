@@ -43,6 +43,21 @@ class SummaryTests(unittest.TestCase):
         counts = summarize([entry], 2026)
         self.assertEqual(counts['books']['和文'][1], [1, 1])
 
+    def test_confirmed_group_member_counts_as_coauthor(self):
+        entries = [
+            self.entry(section='reviewed_iconference', authors=['Open X-Embodiment Collaboration'],
+                       contribution='group_member'),
+            self.entry(section='reviewed_iconference', authors=['Unconfirmed Collaboration']),
+            self.entry(section='reviewed_iconference', authors=['Other Person']),
+        ]
+        self.assertEqual(summarize(entries, 2026)['papers']['国際会議'],
+                         [[0, 0], [0, 0], [1, 1]])
+
+    def test_editorial_is_excluded_from_summary(self):
+        counts = summarize([self.entry(publication_type='editorial')], 2026)
+        self.assertEqual(counts['papers']['英文雑誌'], [[0, 0]] * 3)
+        self.assertEqual(counts['reviews']['英文'], [[0, 0]] * 3)
+
     def test_row_totals_include_recent_counts(self):
         html = _summary_table('原著', [('英文雑誌', [[0, 0], [28, 17], [15, 14]])])
         self.assertIn('<th scope="col">合計</th>', html)

@@ -107,6 +107,9 @@ def render_csv_exports(papers):
     rows = {"jst": [], "jsps_journal": [], "jsps_conf": []}
     for section, rule in EXPORT_RULES.items():
         for paper in papers[section]:
+            # The workshop/etc. section also holds non-research editorials.
+            if paper.get("publication_type") == "editorial":
+                continue
             rows["jst"].append(journal_row(paper) if rule.jst == "journal"
                                else conference_row(paper, rule, missing_year="-"))
             if rule.jsps == "journal":

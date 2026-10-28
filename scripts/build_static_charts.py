@@ -240,16 +240,20 @@ def summarize(entries: List[BibEntry], current_year: int) -> Dict:
                   ("books", ["和文", "英文"], 3)]}
     for entry in entries:
         positions = [i for i, author in enumerate(entry.authors) if _is_target(author)]
-        if not positions or entry.year > current_year:
-            continue
         fields = entry.fields
         role = fields.get("contribution", "").lower()
+        group_member = role == "group_member"
+        if (not positions and not group_member) or entry.year > current_year:
+            continue
+        # Editorials remain in the bibliography but are not research-paper counts.
+        if fields.get("publication_type", "").lower() == "editorial":
+            continue
         if role == "supervisor":
             continue
-        lead = positions[0] == 0 or role == "lead"
+        lead = bool(positions) and (positions[0] == 0 or role == "lead")
         if "first two authors contributed equally" in fields.get("note", "").lower():
-            lead = lead or positions[0] < 2
-        column = 0 if len(entry.authors) == 1 else (1 if lead else 2)
+            lead = lead or (bool(positions) and positions[0] < 2)
+        column = 2 if group_member else (0 if len(entry.authors) == 1 else (1 if lead else 2))
         # Paper language follows its bibliography section; only books need a field.
         japanese = entry.section in {"djournal_papers", "reviewed_dconference", "non_dconference"}
         if entry.section == "books":
@@ -291,7 +295,7 @@ def build_summary_html(entries: List[BibEntry], current_year: int) -> str:
         '<p class="note">※ 基調講演：Plenary / Keynote Lecture。招待講演：Invited Lecture。国際会議の併設ワークショップを含む。</p>',
         _summary_table("（3）解説論文、総合報告等（Review / Survey を含む）", list(counts["reviews"].items())),
         _summary_table("（4）著書、編著", list(counts["books"].items())),
-        '<p class="note">※ 主著者は筆頭著者・共同筆頭著者（明記されたもの）。監修は除外、分担執筆は「その他の共著」。</p>',
+        '<p class="note">※ 主著者は筆頭著者・共同筆頭著者（明記されたもの）。監修・巻頭言は除外。分担執筆と参加確認済みの団体著者論文は「その他の共著」。</p>',
         '</section>',
     ])
 
