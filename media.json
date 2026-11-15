@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026.11.14",
+    "title": "第12回ロボット大賞決定、文部科学大臣賞に東京大学の「MEVIUS」",
+    "outlet": "教育家庭新聞",
+    "url": "https://www.kknews.co.jp/news/20261114o02"
+  },
+  {
+    "date": "2026.11.11",
+    "title": "【受賞】東京大学発のオープンソース四脚ロボット「MEVIUS」が「第12回ロボット大賞 文部科学大臣賞」を受賞！",
+    "outlet": "東京大学大学院情報理工学系研究科",
+    "url": "https://www.i.u-tokyo.ac.jp/news/topics/2026/202611112931.shtml"
+  },
+  {
+    "date": "2026.11.06",
+    "title": "Video Friday: Room-Scale Cable-Driven Home Robot Tidies Up",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-home-cable-robot"
+  },
+  {
+    "date": "2026.11.04",
+    "title": "University of Tokyo Team 3D Prints Robot Legs With TPU Muscles and Ligaments",
+    "outlet": "3DPrinting.com",
+    "url": "https://3dprinting.com/news/university-of-tokyo-team-3d-prints-robot-legs-with-tpu-muscles-and-ligaments/"
+  },
+  {
+    "date": "2026.10.23",
+    "title": "Video Friday: Quadruped Robot Solves Giant Rubik’s Cube by Itself",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-rubiks-cube-robot"
+  },
+  {
+    "date": "2026.10.16",
+    "title": "Video Friday: When Two Robots Become One",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-reconfigurable-robots"
+  },
+  {
     "date": "2026.09.18",
     "title": "［東大情理の研究者たち］河原塚健人 講師",
     "outlet": "東大情理 ISTy Magazine",
@@ -60,16 +96,16 @@
     "url": "https://spectrum.ieee.org/video-friday-humanoid-robot-learning"
   },
   {
-    "date": "2026.05.15",
-    "title": "Heavy Robotic Machinery Operates Itself: Your weekly selection of awesome robot videos",
-    "outlet": "IEEE Spectrum Video Friday",
-    "url": "https://spectrum.ieee.org/video-friday-material-handling-robots"
-  },
-  {
     "date": "2026.5.18",
     "title": "【受賞】河原塚健人講師が「第39回安藤博記念学術奨励賞」を受賞しました！",
     "outlet": "東京大学大学院情報理工学系研究科",
     "url": "https://www.i.u-tokyo.ac.jp/news/topics/2026/202605182817.shtml"
+  },
+  {
+    "date": "2026.05.15",
+    "title": "Heavy Robotic Machinery Operates Itself: Your weekly selection of awesome robot videos",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-material-handling-robots"
   },
   {
     "date": "2026.4.6",
@@ -108,16 +144,16 @@
     "url": "https://spectrum.ieee.org/multitasking-robot"
   },
   {
-    "date": "2025.12.19",
-    "title": "Happy Robot Holidays: Your weekly selection of awesome robot videos",
-    "outlet": "IEEE Spectrum Video Friday",
-    "url": "https://spectrum.ieee.org/happy-holidays-robot"
-  },
-  {
     "date": "2025.12.22",
     "title": "東京大学、ワイヤで遠隔操作できるヘビ型ロボ　電気不要　防爆処理しやすく",
     "outlet": "日刊工業新聞",
     "url": "https://www.nikkan.co.jp/articles/view/00769411"
+  },
+  {
+    "date": "2025.12.19",
+    "title": "Happy Robot Holidays: Your weekly selection of awesome robot videos",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/happy-holidays-robot"
   },
   {
     "date": "2025.12.4",
@@ -150,16 +186,16 @@
     "url": "https://www.nikkei.com/article/DGXZQOSG233G80T20C25A9000000/"
   },
   {
-    "date": "2025.09.17",
-    "title": "ECサイト購入部品で作れる二足歩行ロボット、東大が設計図などを公開する理由",
-    "outlet": "日刊工業新聞",
-    "url": "https://newswitch.jp/p/46973"
-  },
-  {
     "date": "2025.09.19",
     "title": "A Billion Dollars for Humanoid Robots: Your weekly selection of awesome robot videos",
     "outlet": "IEEE Spectrum Video Friday",
     "url": "https://spectrum.ieee.org/video-friday-billion-humanoid-robots"
+  },
+  {
+    "date": "2025.09.17",
+    "title": "ECサイト購入部品で作れる二足歩行ロボット、東大が設計図などを公開する理由",
+    "outlet": "日刊工業新聞",
+    "url": "https://newswitch.jp/p/46973"
   },
   {
     "date": "2025.09.10",
@@ -204,16 +240,16 @@
     "url": "https://newatlas.com/robotics/jsk-kleiyn-quadruped-waist-climb/"
   },
   {
-    "date": "2025.07.11",
-    "title": "Reachy Mini Brings the Cute: Your weekly selection of awesome robot videos",
-    "outlet": "IEEE Spectrum Video Friday",
-    "url": "https://spectrum.ieee.org/video-friday-reachy-mini"
-  },
-  {
     "date": "2025.07.14",
     "title": "Watch world’s fastest chimney-climbing robot dog scale 50 times faster than rivals",
     "outlet": "Interesting Engineering",
     "url": "https://interestingengineering.com/innovation/kleiyn-chimney-climbing-robot-dog"
+  },
+  {
+    "date": "2025.07.11",
+    "title": "Reachy Mini Brings the Cute: Your weekly selection of awesome robot videos",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-reachy-mini"
   },
   {
     "date": "2025.07.06",
@@ -264,16 +300,16 @@
     "url": "https://spectrum.ieee.org/video-friday-aibo-foster-parents"
   },
   {
-    "date": "2025.01.17",
-    "title": "Agile Upgrade: Your weekly selection of awesome robot videos",
-    "outlet": "IEEE Spectrum Video Friday",
-    "url": "https://spectrum.ieee.org/video-friday-agile-upgrade"
-  },
-  {
     "date": "2025.01.24",
     "title": "Hottest on the Ice: Your weekly selection of awesome robot videos",
     "outlet": "IEEE Spectrum Video Friday",
     "url": "https://spectrum.ieee.org/video-friday-hottest-on-the-ice"
+  },
+  {
+    "date": "2025.01.17",
+    "title": "Agile Upgrade: Your weekly selection of awesome robot videos",
+    "outlet": "IEEE Spectrum Video Friday",
+    "url": "https://spectrum.ieee.org/video-friday-agile-upgrade"
   },
   {
     "date": "2024.12.17",
@@ -288,16 +324,16 @@
     "url": "https://spectrum.ieee.org/video-friday-multiple-magicbots"
   },
   {
-    "date": "2024.11.20",
-    "title": "「頭脳」手に入れ「常識」備えたかに見えるロボット…私たちのパートナーか、倫理観なき危険な存在か",
-    "outlet": "読売新聞",
-    "url": "https://www.yomiuri.co.jp/science/20241120-OYT1T50012/"
-  },
-  {
     "date": "2024.11.24",
     "title": "ロボットに指示・意図どう伝える？…インターフェース最適化へ新手法探る",
     "outlet": "日刊工業新聞",
     "url": "https://newswitch.jp/p/43682"
+  },
+  {
+    "date": "2024.11.20",
+    "title": "「頭脳」手に入れ「常識」備えたかに見えるロボット…私たちのパートナーか、倫理観なき危険な存在か",
+    "outlet": "読売新聞",
+    "url": "https://www.yomiuri.co.jp/science/20241120-OYT1T50012/"
   },
   {
     "date": "2024.10.04",

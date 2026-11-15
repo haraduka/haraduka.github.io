@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026.11.11",
+    "content": [
+      "オープンソース四脚ロボットMEVIUSが",
+      {
+        "text": "第12回ロボット大賞 文部科学大臣賞",
+        "url": "https://www.mext.go.jp/b_menu/houdou/2024/mext_00013.html"
+      },
+      "に選ばれました！"
+    ]
+  },
+  {
     "date": "2026.09.18",
     "content": [
       "東大情理 ISTy Magazineにインタビュー記事が掲載されました."
@@ -769,6 +780,12 @@
     ]
   },
   {
+    "date": "2022.09.26",
+    "content": [
+      "Five papers including three first-authored papers were accepted to Humanoids2022."
+    ]
+  },
+  {
     "date": "2022.09.09",
     "content": [
       "日本ロボット学会2022 \"若手研究者が描く2050年のAIロボットビジョン\"OFにて招待講演を行います."
@@ -778,12 +795,6 @@
     "date": "2022.09.05",
     "content": [
       "日本ロボット学会2022にて主著2件を含む14件の発表があります."
-    ]
-  },
-  {
-    "date": "2022.09.26",
-    "content": [
-      "Five papers including three first-authored papers were accepted to Humanoids2022."
     ]
   },
   {
