@@ -100,3 +100,52 @@ JSONの形式とevarlabへのコピー手順はルートのREADMEを参照して
 ```bash
 python scripts/make_html_from_bib.py --news /path/to/news.json --media /path/to/media.json
 ```
+
+### Newsの記載ルール
+
+`news.json` は出来事の日付の新しい順に並べます。日本語の講演・論文・賞は日本語、
+英語のものは英語で記載し、日本語は「。」、英語は「.」で終えます。
+予定の告知より、実施・採択・受賞など確定した出来事を短く伝えます。
+
+- 招待講演：1講演につき1件。「○○にて『題目』の招待講演を行いました。」／
+  `I gave an invited talk at EVENT.`。基調講演は `a keynote talk`、全体講演は `a plenary talk`。
+  同じ機会のパネリストは同じ記事に含めます。
+- 雑誌論文：1論文につき1件。`Our paper “TITLE” was accepted for publication in JOURNAL.`。
+  和文は「論文『題目』が誌名に採択されました。」。実際の出版日が確認できる場合は
+  「掲載されました」／`was published in`も使用できます。採択日を出版日として扱いません。
+- 受賞：1賞・1対象につき1件。「『研究名』の研究が○○賞を受賞しました。」／
+  `Our paper received the AWARD at EVENT.`。個人賞は実際の受賞者を明示し、
+  最終候補は `was named an AWARD finalist` として受賞と区別します。
+- 国際会議：1会議・1開催年につき1件。
+  `N papers were accepted at CONFERENCE (M first-authored).`。
+  雑誌論文の会議発表を含む場合は `including K journal presentations` を補います。
+  同じ会議の採択・発表の記事を重複して作りません。
+- 国内学会：1会議・1開催年につき1件。
+  「○○にてN件の発表を行いました（主著M件）。」。採択だけ確認できる時点では
+  「N件の発表が採択されました。」とし、開催前に発表済みとは書きません。
+- ワークショップ主催：終了後は `We organized the TITLE workshop at CONFERENCE.`。
+  開催前の主催予定はActivities欄に記載し、Newsを実施済みに書き換えません。
+
+講演日は `main.bib` の日付と照合します。採択・受賞の発表日は、既存の記録を保持します。
+論文の題名は `main.bib` の正式題名を使い、題名または会議名にリンクを付けます。
+過去のプレプリント公開・採択・発表の重複記事は、情報とリンクを一つにまとめます。
+削除済みのNewsを、一覧の自動生成によって復元しないでください。
+
+新規に補充する採択・掲載Newsでは、`paper_key`（会議集計は`paper_keys`）で
+`main.bib` のエントリーを記録できます。`date_basis` は `accepted`（確認済み採択日）、
+`published`（確認済み公開日）、`announcement`（News掲載日）のいずれかです。
+採択日不明の過去の採択を補う場合は、掲載日を使って `announcement` と記録し、
+出版社の公開日やarXiv投稿日を採択日に置き換えないでください。
+確認資料は任意の `source` に保存します。これらの補助フィールドは本文には表示しません。
+
+終了済みの会議を後から補う場合は、採択日不明の記事を今日付で掲載せず、
+開催日を確認して `We presented N papers at CONFERENCE.` と記載できます。
+会期最終日でまとめる場合は `date_basis: conference_end` とし、`source` に開催日確認用URLを残します。
+
+Newsの論文紹介は、KKawaharazukaによる宣伝投稿日（日本時間）を優先します。
+`date_basis: social_post` とし、`source` に投稿URL、必要なら `source_mirror` に確認用ページを保存します。
+公開記事に埋め込まれた本人の投稿も確認資料にできます。検索の「○週間前」だけで日付を逆算しません。
+投稿日が不明な場合は確認済みの採択・公開日を暫定的に使い、今日の日付に置きません。
+本人がまだ宣伝していないと指定した論文は、main.bibに載っていてもNewsには追加しません。
+2026-11-15時点でCALVADOS（TRO）と岩田氏の大車輪（ADRR）は未宣伝のためNews対象外です。
+この方針は、上記の採択日不明時に掲載日を使うルールに優先します。
