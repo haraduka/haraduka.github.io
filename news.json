@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026.12.07",
+    "content": [
+      "We organized the ",
+      {
+        "text": "Designing the Human-Robot Boundary",
+        "url": "https://human-robot-boundary.github.io/humanoids2026/"
+      },
+      " workshop at Humanoids2026. I also gave an invited talk at the ",
+      {
+        "text": "Humanoid Robot Safety Workshop",
+        "url": "https://sites.google.com/view/humanoid-safety-workshop/humanoids-safety-workshop"
+      },
+      "."
+    ]
+  },
+  {
+    "date": "2026.12.05",
+    "content": [
+      "「糸残量把握と張力推定に基づく自律的で安全な連続縫合動作の実現」の共著論文が日本コンピュータ外科学会2025年度講演論文賞（最優秀講演論文）を受賞しました。"
+    ]
+  },
+  {
     "date": "2026.11.11",
     "content": [
       "オープンソース四脚ロボットMEVIUSが",
