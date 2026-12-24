@@ -93,7 +93,11 @@ a:active { color: #1693f3; }
   border: none;
 }
 
-.card-img-top {
+.project-grid .card {
+  height: 100%;
+}
+
+.project-grid .card-img-top {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
